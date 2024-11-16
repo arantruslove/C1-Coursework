@@ -1,3 +1,5 @@
+import numpy as np
+
 class Dual:
     def __init__(self, real, dual):
         # Initialise the dual number with a real and dual part
@@ -33,4 +35,34 @@ class Dual:
         # Should rewrite this to be able to handle dual exponents
         real_part = self.real**exponent
         dual_part = exponent*self.real**(exponent-1)*self.dual
+        return Dual(real_part, dual_part)
+    
+    def sin(self):
+        # Returns the sine of the dual number
+        real_part = self.real
+        dual_part = np.cos(self.real)*self.dual
+        return Dual(real_part, dual_part)
+    
+    def cos(self):
+        # Returns the cosine of the dual number
+        real_part = np.cos(self.real)
+        dual_part = -np.sin(self.real)*self.dual
+        return Dual(real_part, dual_part)
+    
+    def tan(self):
+        # Returns tangent of the dual number
+        real_part = np.tan(self.real)
+        dual_part = 1 + (np.tan(self.real)**2)*self.dual
+        return Dual(real_part, dual_part)
+    
+    def log(self):
+        # Returns the natural logarithm of the dual number
+        real_part = np.log(self.real)
+        dual_part = self.dual/self.real
+        return Dual(real_part, dual_part)
+    
+    def exp(self):
+        # Returns the e raised to the power of the dual number
+        real_part = np.e**self.real
+        dual_part = np.e**self.real*self.dual
         return Dual(real_part, dual_part)
