@@ -18,7 +18,7 @@ class Dual:
         dual_part = self.dual - other.dual
         return Dual(real_part, dual_part)
     
-    def __mut__(self, other):
+    def __mul__(self, other):
         # Multiplies this dual number with another
         real_part = self.real * other.real
         dual_part = self.real * other.dual + self.dual * other.real
@@ -39,7 +39,7 @@ class Dual:
     
     def sin(self):
         # Returns the sine of the dual number
-        real_part = self.real
+        real_part = np.sin(self.real)
         dual_part = np.cos(self.real)*self.dual
         return Dual(real_part, dual_part)
     
@@ -66,3 +66,6 @@ class Dual:
         real_part = np.e**self.real
         dual_part = np.e**self.real*self.dual
         return Dual(real_part, dual_part)
+    
+    def __str__(self):
+        return f"Dual(real={self.real}, dual={self.dual})"
