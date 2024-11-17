@@ -1,5 +1,8 @@
 env_site/
 __pycache__/
 .vscode/
+docs/_build/
 
 *.egg-info/
+docs/*.log
+docs/*.tmp
