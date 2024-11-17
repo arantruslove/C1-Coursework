@@ -1,2 +1,4 @@
 env_site/
+__pycache__/
+
 *.egg-info/
