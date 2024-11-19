@@ -1,4 +1,4 @@
-import numpy as np
+import math
 
 
 # Utility functions for Dual class
@@ -205,8 +205,8 @@ class Dual:
         Returns:
             Dual: The sine of the dual number.
         """
-        real_part = np.sin(self.real)
-        dual_part = np.cos(self.real) * self.dual
+        real_part = math.sin(self.real)
+        dual_part = math.cos(self.real) * self.dual
         return Dual(real_part, dual_part)
 
     def cos(self):
@@ -216,8 +216,8 @@ class Dual:
         Returns:
             Dual: The cosine of the dual number.
         """
-        real_part = np.cos(self.real)
-        dual_part = -np.sin(self.real) * self.dual
+        real_part = math.cos(self.real)
+        dual_part = -math.sin(self.real) * self.dual
         return Dual(real_part, dual_part)
 
     def tan(self):
@@ -227,8 +227,8 @@ class Dual:
         Returns:
             Dual: The tangent of the dual number.
         """
-        real_part = np.tan(self.real)
-        dual_part = 1 + (np.tan(self.real) ** 2) * self.dual
+        real_part = math.tan(self.real)
+        dual_part = 1 + (math.tan(self.real) ** 2) * self.dual
         return Dual(real_part, dual_part)
 
     def log(self):
@@ -238,7 +238,7 @@ class Dual:
         Returns:
             Dual: The natural logarithm of the dual number.
         """
-        real_part = np.log(self.real)
+        real_part = math.log(self.real)
         dual_part = self.dual / self.real
         return Dual(real_part, dual_part)
 
@@ -249,8 +249,8 @@ class Dual:
         Returns:
             Dual: The exponential of the dual number.
         """
-        real_part = np.e**self.real
-        dual_part = np.e**self.real * self.dual
+        real_part = math.e**self.real
+        dual_part = math.e**self.real * self.dual
         return Dual(real_part, dual_part)
 
     def __str__(self):

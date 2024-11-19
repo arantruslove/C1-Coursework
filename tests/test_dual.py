@@ -1,5 +1,5 @@
 import pytest
-import numpy as np
+import math
 from dual_autodiff import Dual
 
 
@@ -27,7 +27,7 @@ def test_invalid_dual_part():
         Dual(real, dual)
 
 
-def test_non_scaler_dual_input():
+def test_non_scaler_dual_imathut():
     """
     Test that a TypeError is thrown when a Dual method interacts with an invalid type.
     """
@@ -165,7 +165,7 @@ def test_dual_power_scalar():
 
 def test_sine():
     """Test the sine function of a dual number."""
-    x = Dual(np.pi / 2, 1)
+    x = Dual(math.pi / 2, 1)
     result = x.sin()
     assert pytest.approx(result.real) == 1
     assert pytest.approx(result.dual) == 0
@@ -181,7 +181,7 @@ def test_cosine():
 
 def test_tangent():
     """Test the tangent function of a dual number."""
-    x = Dual(np.pi / 4, 1)
+    x = Dual(math.pi / 4, 1)
     result = x.tan()
     assert pytest.approx(result.real) == 1
     assert pytest.approx(result.dual) == 2
@@ -191,7 +191,7 @@ def test_logarithm():
     """Test the natural logarithm function of a dual number."""
     x = Dual(2, 1)
     result = x.log()
-    assert pytest.approx(result.real) == np.log(2)
+    assert pytest.approx(result.real) == math.log(2)
     assert pytest.approx(result.dual) == 0.5
 
 
@@ -199,8 +199,8 @@ def test_exponential():
     """Test the exponential function of a dual number."""
     x = Dual(1, 1)
     result = x.exp()
-    assert pytest.approx(result.real) == np.e
-    assert pytest.approx(result.dual) == np.e
+    assert pytest.approx(result.real) == math.e
+    assert pytest.approx(result.dual) == math.e
 
 
 def test_str():
