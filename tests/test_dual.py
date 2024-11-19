@@ -54,7 +54,7 @@ def test_scalar_minus_dual():
     scalar = -10
     result = scalar - dual
     assert result.real == -12
-    assert result.dual == 3
+    assert result.dual == -3
 
 
 def test_dual_times_dual():
@@ -107,7 +107,7 @@ def test_scalar_divide_by_dual():
     dual = Dual(2, 3)
     scalar = -10
     result = scalar / dual
-    assert pytest.approx(result.real) == 5
+    assert pytest.approx(result.real) == -5
     assert pytest.approx(result.dual) == 15 / 2
 
 
