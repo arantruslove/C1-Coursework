@@ -3,6 +3,42 @@ import numpy as np
 from dual_autodiff import Dual
 
 
+def test_invalid_real_part():
+    """
+    Test that a TypeError is thrown when Dual is initialsed with an invalid real part.
+    """
+    real = None
+    dual = 5
+    with pytest.raises(
+        TypeError, match="Unsupported type for dual number: <class 'NoneType'>"
+    ):
+        Dual(real, dual)
+
+
+def test_invalid_dual_part():
+    """
+    Test that a TypeError is thrown when Dual is initialsed with an invalid dual part.
+    """
+    real = 5
+    dual = None
+    with pytest.raises(
+        TypeError, match="Unsupported type for dual number: <class 'NoneType'>"
+    ):
+        Dual(real, dual)
+
+
+def test_non_scaler_dual_input():
+    """
+    Test that a TypeError is thrown when a Dual method interacts with an invalid type.
+    """
+    dual = Dual(2, 3)
+    invalid = None
+    with pytest.raises(
+        TypeError, match="Unsupported type for operation: <class 'NoneType'>"
+    ):
+        dual + invalid
+
+
 def test_dual_plus_dual():
     """Test dual + dual."""
     x = Dual(2, 3)
@@ -113,10 +149,10 @@ def test_scalar_divide_by_dual():
 
 def test_dual_power_dual():
     """Test raising a dual number to the power of a dual."""
-    # Must complete this later
     x = Dual(2, 3)
     y = Dual(-10, 4)
-    pass
+    # Must complete this later
+    assert False
 
 
 def test_dual_power_scalar():
