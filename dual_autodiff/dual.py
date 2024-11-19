@@ -184,6 +184,7 @@ class Dual:
         dual_part = other.dual / self.real - (other.real * self.dual) / self.real**2
         return Dual(real_part, dual_part)
 
+    @handle_scalars
     def __pow__(self, exponent):
         """
         Raises the dual number to a power.
@@ -194,8 +195,11 @@ class Dual:
         Returns:
             Dual: The dual number raised to the given power.
         """
-        real_part = self.real**exponent
-        dual_part = exponent * self.real ** (exponent - 1) * self.dual
+        real_part = self.real**exponent.real
+        dual_part = self.real**exponent.real * (
+            exponent.dual * math.log(self.real)
+            + (self.dual * exponent.real) / self.real
+        )
         return Dual(real_part, dual_part)
 
     def sin(self):

@@ -150,9 +150,10 @@ def test_scalar_divide_by_dual():
 def test_dual_power_dual():
     """Test raising a dual number to the power of a dual."""
     x = Dual(2, 3)
-    y = Dual(-10, 4)
-    # Must complete this later
-    assert False
+    y = Dual(-1, 2)
+    result = x**y
+    assert result.real == 1 / 2
+    assert result.dual == math.log(2) - 3 / 4
 
 
 def test_dual_power_scalar():
