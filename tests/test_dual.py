@@ -158,10 +158,20 @@ def test_dual_power_dual():
 
 def test_dual_power_scalar():
     """Test raising a dual number to the power of a scalar."""
-    x = Dual(2, 1)
-    result = x**3
+    dual = Dual(2, 1)
+    scalar = 3
+    result = dual**scalar
     assert result.real == 8
     assert result.dual == 12
+
+
+def test_scalar_power_dual():
+    """Test raising a scalar number to the power of a dual."""
+    dual = Dual(2, 1)
+    scalar = 3
+    result = scalar**dual
+    assert result.real == 9
+    assert result.dual == 9 * math.log(3)
 
 
 def test_sine():

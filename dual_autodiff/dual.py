@@ -185,20 +185,36 @@ class Dual:
         return Dual(real_part, dual_part)
 
     @handle_scalars
-    def __pow__(self, exponent):
+    def __pow__(self, other):
         """
         Raises the dual number to a power.
 
         Args:
-            exponent (float): The power to which the dual number is raised.
+            other (float): The power to which the dual number is raised.
 
         Returns:
             Dual: The dual number raised to the given power.
         """
-        real_part = self.real**exponent.real
-        dual_part = self.real**exponent.real * (
-            exponent.dual * math.log(self.real)
-            + (self.dual * exponent.real) / self.real
+        real_part = self.real**other.real
+        dual_part = self.real**other.real * (
+            other.dual * math.log(self.real) + (self.dual * other.real) / self.real
+        )
+        return Dual(real_part, dual_part)
+
+    @handle_scalars
+    def __rpow__(self, other):
+        """
+        Raises the dual number to a power.
+
+        Args:
+            other (float): The power to which the dual number is raised.
+
+        Returns:
+            Dual: The dual number raised to the given power.
+        """
+        real_part = other.real**self.real
+        dual_part = other.real**self.real * (
+            self.dual * math.log(other.real) + (other.dual * self.real) / other.real
         )
         return Dual(real_part, dual_part)
 
