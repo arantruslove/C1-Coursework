@@ -1,0 +1,4 @@
+env_site/
+.vscode/
+*.egg-info/
+.pytest_cache/
