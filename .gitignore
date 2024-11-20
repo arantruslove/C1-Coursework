@@ -2,6 +2,7 @@ env_site/
 __pycache__/
 .vscode/
 docs/_build/
+.ipynb_checkpoints/
 
 *.egg-info/
 docs/*.log
