@@ -1,54 +1,71 @@
-from collections.abc import Iterable
 import inspect
+from typing import Iterable
 from dual_autodiff.dual import Dual
 
 
-def _validate_args(func, x, wrt):
-    """
-    Validate x and return them as a list. Ensures `wrt` is valid.
-    """
-    # Scalar x
-    if not isinstance(x, Iterable) or isinstance(x, str):
-        if wrt is not None:
-            raise ValueError("For scalar x, wrt must be unspecified.")
-        return [x], 0
+def ordinary_diff(func: callable, x: float) -> float:
+    """Computes the derivative of a single-variable function at a given point.
 
-    func_params = list(inspect.signature(func).parameters.keys())
-    n_func_params = len(func_params)
-    if len(x) != n_func_params:
+    Uses dual numbers to compute the derivative of the function `func` at the point `x`.
+
+    Args:
+        func (callable): The function to differentiate. Should accept a `Dual` number
+            as input and return a `Dual` number.
+        x (float): The point at which to evaluate the derivative.
+
+    Returns:
+        float: The derivative of the function `func` at the point `x`.
+    """
+    x = Dual(x, 1)
+    return func(x).dual
+
+
+def partial_diff(func: callable, inputs: Iterable[float], wrt: str) -> float:
+    """Computes the partial derivative of a multi-variable function with respect to
+    one of its parameters.
+
+    Uses dual numbers to compute the partial derivative of the function `func` with
+    respect to the parameter named `wrt` at the given input values.
+
+    Args:
+        func (callable): The multi-variable function to differentiate. Should accept
+            inputs corresponding to `inputs` and return a `Dual` number.
+        inputs (iterable): An iterable of input values for the function `func`.
+        wrt (str): The name of the parameter with respect to which to compute the
+            partial derivative.
+
+    Returns:
+        float: The partial derivative of the function `func` with respect to `wrt` at
+        the given inputs.
+
+    Raises:
+        ValueError: If the number of inputs does not match the number of parameters
+            expected by `func`, or if `wrt` is not a valid parameter name of `func`.
+    """
+    # Getting function parameter names
+    param_names = list(inspect.signature(func).parameters.keys())
+
+    # Convert inputs to a list to permit element assignment
+    inputs = list(inputs)
+
+    # Input validation
+    if len(inputs) != len(param_names):
         raise ValueError(
-            f"Mismatch between the number of arguments expected by the function "
-            f"({n_func_params}) and the number of inputs provided ({len(x)})."
+            f"Mismatch between the number of inputs provided ({len(inputs)}) "
+            f"and the number of inputs expected by the function ({len(param_names)})."
         )
 
-    # Checking if wrt matches the names of any of the function parameters
-    if wrt not in func_params:
+    if wrt not in param_names:
         raise ValueError(
-            f"'{wrt}' is not a valid parameter name. Expected one of {func_params}."
+            f"'{wrt}' is not a valid parameter name. Expected one of {param_names}."
         )
-    wrt = func_params.index(wrt)
 
-    # Multi-argument x
-    x_list = list(x)
-    if len(x_list) > 1 and wrt is None:
-        raise ValueError("wrt must be specified when x contains multiple elements.")
-
-    return x_list, wrt
-
-
-def differentiate(func, x, wrt=None):
-    """
-    Differentiate a function using forward-mode automatic differentation. Can handle
-    both ordinary differentiation and partial differentation.
-    """
-    # Validate and process x
-    x_list, wrt = _validate_args(func, x, wrt)
-
-    # Convert the argument being differentiated to a Dual object with dual part of 1
-    # and all the rest to a Dual object with dual part of 0
-    for i in range(0, len(x_list)):
-        if i == wrt:
-            x_list[i] = Dual(x_list[i], 1)
+    # Converting the parameter being differentiated to a Dual with dual part = 1.
+    # All other parameters are converted to a Dual with dual part = 0.
+    for i in range(len(param_names)):
+        if wrt == param_names[i]:
+            inputs[i] = Dual(inputs[i], 1)
         else:
-            x_list[i] = Dual(x_list[i], 0)
-    return func(*x_list).dual
+            inputs[i] = Dual(inputs[i], 0)
+
+    return func(*inputs).dual
