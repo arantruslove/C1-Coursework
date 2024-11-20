@@ -27,7 +27,7 @@ def test_invalid_dual_part():
         Dual(real, dual)
 
 
-def test_non_scaler_dual_imathut():
+def test_non_scaler_dual_operation():
     """
     Test that a TypeError is thrown when a Dual method interacts with an invalid type.
     """
