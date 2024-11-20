@@ -9,10 +9,9 @@ def _validate_args(func, x, wrt):
     """
     # Scalar x
     if not isinstance(x, Iterable) or isinstance(x, str):
-        if wrt is not None and wrt != 0:
+        if wrt is not None:
             raise ValueError("For scalar x, wrt must be unspecified.")
-        x = [x]
-        wrt = 0
+        return [x], 0
 
     func_params = list(inspect.signature(func).parameters.keys())
     n_func_params = len(func_params)
