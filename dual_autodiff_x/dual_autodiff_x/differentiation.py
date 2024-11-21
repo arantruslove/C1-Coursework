@@ -17,8 +17,8 @@ def ordinary_diff(func: callable, x: float) -> float:
         float: The derivative of the function `func` at the point `x`.
     """
     # Prevents peculiar type errors after being cythonised
-    x = [Dual(x, 1)]
-    return func(*x).dual
+    inputs = [Dual(x, 1)]
+    return func(*inputs).dual
 
 
 def partial_diff(func: callable, inputs: Iterable[float], wrt: str) -> float:
