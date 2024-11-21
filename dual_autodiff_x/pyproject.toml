@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools", "wheel", "cython"] # Build requirements
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dual_autodiff_x"
+version = "1.0.0"        # Make version dynamic later
+# dynamic = ["version"]
+description = "A Python package for forward-mode automatic differentiation using dual numbers implemented in Cython."
+readme = "README.md"
+requires-python = ">=3.9"
+# license = { file = "LICENSE" }
+authors = [{ name = "Aran Truslove", email = "at2128@cam.ac.uk" }]
+keywords = []
+classifiers = []
+
+# Runtime dependencies
+dependencies = []
+
+[project.urls]
+"Documentation" = "https://your-readthedocs-url-here"
+"Source" = "https://github.com/yourusername/companies_package"
+"Issues" = "https://github.com/yourusername/companies_package/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]

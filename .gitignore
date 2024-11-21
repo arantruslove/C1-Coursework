@@ -3,7 +3,10 @@ __pycache__/
 .vscode/
 docs/_build/
 .ipynb_checkpoints/
+build/
 
+*.so
+*.c
 *.egg-info/
 docs/*.log
 docs/*.tmp
