@@ -1,6 +1,6 @@
 import inspect
 from typing import Iterable
-from dual_autodiff.dual import Dual
+from dual_autodiff_x.dual import Dual
 
 
 def ordinary_diff(func: callable, x: float) -> float:
@@ -16,8 +16,9 @@ def ordinary_diff(func: callable, x: float) -> float:
     Returns:
         float: The derivative of the function `func` at the point `x`.
     """
-    x = Dual(x, 1)
-    return func(x).dual
+    # Prevents peculiar type errors after being cythonised
+    x = [Dual(x, 1)]
+    return func(*x).dual
 
 
 def partial_diff(func: callable, inputs: Iterable[float], wrt: str) -> float:
