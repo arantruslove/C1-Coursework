@@ -99,6 +99,15 @@ class Dual:
         dual_part = self.dual - other.dual
         return Dual(real_part, dual_part)
 
+    def __neg__(self):
+        """
+        Negates this dual number.
+
+        Returns:
+            Dual: The negated form of the dual number.
+        """
+        return Dual(-self.real, -self.dual)
+
     @handle_scalars
     def __rsub__(self, other):
         """
@@ -251,6 +260,39 @@ class Dual:
         dual_part = 1 + (math.tan(self.real) ** 2) * self.dual
         return Dual(real_part, dual_part)
 
+    def arcsin(self):
+        """
+        Calculates the inverse sine of the dual number.
+
+        Returns:
+            Dual: The inverse sine of the dual number.
+        """
+        real_part = math.asin(self.real)
+        dual_part = self.dual / math.sqrt(1 - self.real**2)
+        return Dual(real_part, dual_part)
+
+    def arccos(self):
+        """
+        Calculates the inverse cosine of the dual number.
+
+        Returns:
+            Dual: The inverse cosine of the dual number.
+        """
+        real_part = math.acos(self.real)
+        dual_part = -self.dual / math.sqrt(1 - self.real**2)
+        return Dual(real_part, dual_part)
+
+    def arctan(self):
+        """
+        Calculates the inverse tangent of the dual number.
+
+        Returns:
+            Dual: The inverse tangent of the dual number.
+        """
+        real_part = math.atan(self.real)
+        dual_part = self.dual / (1 + self.real**2)
+        return Dual(real_part, dual_part)
+
     def log(self):
         """
         Calculates the natural logarithm of the dual number.
@@ -271,6 +313,39 @@ class Dual:
         """
         real_part = math.e**self.real
         dual_part = math.e**self.real * self.dual
+        return Dual(real_part, dual_part)
+
+    def sinh(self):
+        """
+        Calculates the hyperbolic sine of the dual number.
+
+        Returns:
+            Dual: The hyperbolic sine of the dual number.
+        """
+        real_part = math.sinh(self.real)
+        dual_part = math.cosh(self.real) * self.dual
+        return Dual(real_part, dual_part)
+
+    def cosh(self):
+        """
+        Calculates the hyperbolic cosine of the dual number.
+
+        Returns:
+            Dual: The hyperbolic cosine of the dual number.
+        """
+        real_part = math.cosh(self.real)
+        dual_part = math.sinh(self.real) * self.dual
+        return Dual(real_part, dual_part)
+
+    def tanh(self):
+        """
+        Calculates the hyperbolic tangent of the dual number.
+
+        Returns:
+            Dual: The hyperbolic tangent of the dual number.
+        """
+        real_part = math.tanh(self.real)
+        dual_part = self.dual / (math.cosh(self.real) ** 2)
         return Dual(real_part, dual_part)
 
     def __str__(self):
