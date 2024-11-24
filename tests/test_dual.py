@@ -207,6 +207,30 @@ def test_tangent(df):
     assert pytest.approx(result.dual) == 2
 
 
+def test_arcsin(df):
+    """Test the inverse sine function of a dual number."""
+    x = df.Dual(1 / 2, 1 / 4)
+    result = x.arcsin()
+    assert pytest.approx(result.real) == math.asin(1 / 2)
+    assert pytest.approx(result.dual) == 1 / (2 * math.sqrt(3))
+
+
+def test_arccos(df):
+    """Test the inverse cosine function of a dual number."""
+    x = df.Dual(1 / 2, 1 / 4)
+    result = x.arccos()
+    assert pytest.approx(result.real) == math.acos(1 / 2)
+    assert pytest.approx(result.dual) == -1 / (2 * math.sqrt(3))
+
+
+def test_arctan(df):
+    """Test the inverse tangent function of a dual number."""
+    x = df.Dual(1 / 2, 1 / 4)
+    result = x.arctan()
+    assert pytest.approx(result.real) == math.atan(1 / 2)
+    assert pytest.approx(result.dual) == 1 / 5
+
+
 def test_logarithm(df):
     """Test the natural logarithm function of a dual number."""
     x = df.Dual(2, 1)

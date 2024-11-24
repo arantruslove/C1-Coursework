@@ -260,6 +260,39 @@ class Dual:
         dual_part = 1 + (math.tan(self.real) ** 2) * self.dual
         return Dual(real_part, dual_part)
 
+    def arcsin(self):
+        """
+        Calculates the inverse sine of the dual number.
+
+        Returns:
+            Dual: The inverse sine of the dual number.
+        """
+        real_part = math.asin(self.real)
+        dual_part = self.dual / math.sqrt(1 - self.real**2)
+        return Dual(real_part, dual_part)
+
+    def arccos(self):
+        """
+        Calculates the inverse cosine of the dual number.
+
+        Returns:
+            Dual: The inverse cosine of the dual number.
+        """
+        real_part = math.acos(self.real)
+        dual_part = -self.dual / math.sqrt(1 - self.real**2)
+        return Dual(real_part, dual_part)
+
+    def arctan(self):
+        """
+        Calculates the inverse tangent of the dual number.
+
+        Returns:
+            Dual: The inverse tangent of the dual number.
+        """
+        real_part = math.atan(self.real)
+        dual_part = self.dual / (1 + self.real**2)
+        return Dual(real_part, dual_part)
+
     def log(self):
         """
         Calculates the natural logarithm of the dual number.
