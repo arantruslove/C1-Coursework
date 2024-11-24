@@ -93,6 +93,15 @@ def test_scalar_minus_dual(df):
     assert result.dual == -3
 
 
+def test_negation(df):
+    """Test negating a dual number."""
+    dual = df.Dual(2, 3)
+    result = -dual
+
+    assert result.real == -2
+    assert result.dual == -3
+
+
 def test_dual_times_dual(df):
     """Test multiplication between two dual numbers."""
     x = df.Dual(2, 3)
@@ -212,6 +221,30 @@ def test_exponential(df):
     result = x.exp()
     assert pytest.approx(result.real) == math.e
     assert pytest.approx(result.dual) == math.e
+
+
+def test_sinh(df):
+    """Test the hyperbolic sine of a dual number."""
+    x = df.Dual(2, 1)
+    result = x.sinh()
+    assert pytest.approx(result.real) == math.sinh(2)
+    assert pytest.approx(result.dual) == math.cosh(2)
+
+
+def test_cosh(df):
+    """Test the hyperbolic cosine of a dual number."""
+    x = df.Dual(2, 1)
+    result = x.cosh()
+    assert pytest.approx(result.real) == math.cosh(2)
+    assert pytest.approx(result.dual) == math.sinh(2)
+
+
+def test_tanh(df):
+    """Test the hyperbolic tangent of a dual number."""
+    x = df.Dual(2, 1)
+    result = x.tanh()
+    assert pytest.approx(result.real) == math.tanh(2)
+    assert pytest.approx(result.dual) == 1 / (math.cosh(2) ** 2)
 
 
 def test_str(df):
