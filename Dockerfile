@@ -1,4 +1,4 @@
-FROM python:3.13.0-slim
+FROM python:3.11-slim
 
 # Copying project files to the image
 WORKDIR /dual_autodiff
@@ -12,9 +12,9 @@ RUN pip install -r requirements.txt && \
 RUN apt update && \
     apt install gcc -y
 
-# Installing dual_autodiff_x (Cython version)
-WORKDIR /dual_autodiff/dual_autodiff_x
-RUN pip install .
+# Installing dual_autodiff_x (Cython version) from the platform specific wheel
+WORKDIR /dual_autodiff/wheelhouse
+RUN pip install dual_autodiff_x-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 
 # Start the Jupyter notebooks on port 8888
 WORKDIR /dual_autodiff/notebooks
