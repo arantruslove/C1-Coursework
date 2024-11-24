@@ -4,6 +4,14 @@ dual\_autodiff package
 Submodules
 ----------
 
+dual\_autodiff.differentiation module
+-------------------------------------
+
+.. automodule:: dual_autodiff.differentiation
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 dual\_autodiff.dual module
 --------------------------
 
