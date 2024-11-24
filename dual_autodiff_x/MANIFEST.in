@@ -1,0 +1,3 @@
+global-exclude *.py
+global-exclude *.pyx
+global-exclude *.c
