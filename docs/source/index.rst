@@ -6,10 +6,7 @@
 Documentation for the dual_autodiff package
 ===========================================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
-
+**These docs are for dual_autodiff version**: 1.0.0
 
 .. toctree::
    :maxdepth: 2
