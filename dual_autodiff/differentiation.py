@@ -15,6 +15,25 @@ def ordinary_diff(func: callable, x: float) -> float:
 
     Returns:
         float: The derivative of the function `func` at the point `x`.
+
+    Examples:
+        >>> def f(x):
+        ...     return x ** 2
+        ...
+        >>> x = 2
+        >>> derivative = ordinary_diff(f, x)
+        >>> print(f"Derivative of f(x) = x^2 at x = {x} is {derivative}")
+        Derivative of f(x) = x^2 at x = 2 is 4.0
+
+        
+        >>> import math
+        >>> def f(x):
+        ...     return x ** 3 * x.sin() + (x ** 2 + 1).log() - (-x).exp()
+        ...
+        >>> x = math.pi
+        >>> derivative = ordinary_diff(f, x)
+        >>> print(f"Derivative of f(x) at x = pi is {derivative}")
+        Derivative of f(x) at x = pi is -30.38501179759157
     """
     x = Dual(x, 1)
     return func(x).dual
@@ -41,6 +60,25 @@ def partial_diff(func: callable, inputs: Iterable[float], wrt: str) -> float:
     Raises:
         ValueError: If the number of inputs does not match the number of parameters
             expected by `func`, or if `wrt` is not a valid parameter name of `func`.
+
+    Examples:
+        >>> def f(x, y):
+        ...     return x ** 3 * y ** 2
+        ...
+        >>> x, y = 2, 3
+        >>> derivative = partial_diff(f, (x, y), "x")
+        >>> print(f"Derivative of f(x, y) = x^3 * y^2 with respect to x at x = 2, y = 3 is {derivative}")
+        Derivative of f(x, y) = x^3 * y^2 with respect to x at x = 2, y = 3 is 108.0
+
+    
+        >>> import math
+        >>> def f(x, y):
+        ...     return x ** 3 * y.sin() + (-x).exp() * (y ** 2 + 1).log() + x * (y ** 3)
+        ...
+        >>> x, y = 2, 3
+        >>> derivative = partial_diff(f, (x, y), "y")
+        >>> print(f"Derivative of f(x, y) at x = 2, y = 3 with respect to y is {derivative}")
+        Derivative of f(x, y) at x = 2, y = 3 with respect to y is 46.1612611971384
     """
     # Getting function parameter names
     param_names = list(inspect.signature(func).parameters.keys())
