@@ -16,6 +16,6 @@ documentation for details.
 
    about
    installation
-   tutorial
-   dual_autodiff
+   dual_autodiff.ipynb
+   api_reference
 
