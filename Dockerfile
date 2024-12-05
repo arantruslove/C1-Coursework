@@ -16,8 +16,9 @@ RUN apt update && \
 WORKDIR /dual_autodiff/wheelhouse
 RUN pip install dual_autodiff_x-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 
-# Installing make
-RUN apt install make -y
+# Installing make and pandoc for Sphinx documentation
+RUN apt install make -y && \
+    apt install pandoc
 
 # Start the Jupyter notebooks on port 8888
 WORKDIR /dual_autodiff/notebooks
