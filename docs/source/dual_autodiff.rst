@@ -1,29 +1,16 @@
-dual\_autodiff package
-======================
+API Reference
+=============
 
-Submodules
-----------
+Dual Numbers
+------------
 
-dual\_autodiff.differentiation module
--------------------------------------
-
-.. automodule:: dual_autodiff.differentiation
+.. autoclass:: dual_autodiff.Dual
    :members:
    :undoc-members:
    :show-inheritance:
 
-dual\_autodiff.dual module
---------------------------
+Automatic Differentiation
+-------------------------
 
-.. automodule:: dual_autodiff.dual
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-Module contents
----------------
-
-.. automodule:: dual_autodiff
-   :members:
-   :undoc-members:
-   :show-inheritance:
+.. autofunction:: dual_autodiff.ordinary_diff
+.. autofunction:: dual_autodiff.partial_diff
