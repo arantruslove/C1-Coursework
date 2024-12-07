@@ -44,8 +44,9 @@ def ordinary_diff(func: callable, x: float) -> float:
         >>> print(f"Derivative of f(x) at x = pi is {derivative}")
         Derivative of f(x) at x = pi is -30.38501179759157
     """
-    x = Dual(x, 1)
-    return func(x).dual
+    # Converting to list prevents unusual type errors after being cythonised
+    inputs = [Dual(x, 1)]
+    return func(*inputs).dual
 
 
 def partial_diff(func: callable, inputs: Iterable[float], wrt: str) -> float:
