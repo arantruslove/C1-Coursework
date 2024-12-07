@@ -1,3 +1,12 @@
+"""Module containing forward mode differentiation functions
+
+This module contains the implementation for forward mode automatic differentiation, 
+including both ordinary and partial differentiation operations.
+
+Functions: ordinary_diff, partial_diff
+
+"""
+
 import inspect
 from typing import Iterable
 from dual_autodiff.dual import Dual

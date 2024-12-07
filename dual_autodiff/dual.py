@@ -1,3 +1,11 @@
+"""Module containing the dual number class
+
+This module contains the implementation dual numbers including some of their 
+mathematical operations.
+
+Classes: Dual
+"""
+
 import math
 
 
