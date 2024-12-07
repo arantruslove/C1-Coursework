@@ -18,7 +18,7 @@ RUN pip install dual_autodiff_x-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinu
 
 # Installing make and pandoc for Sphinx documentation
 RUN apt install make -y && \
-    apt install pandoc
+    apt install pandoc -y
 
 # Start the Jupyter notebooks on port 8888
 WORKDIR /dual_autodiff/notebooks
