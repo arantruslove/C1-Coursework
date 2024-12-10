@@ -9,6 +9,7 @@ description = "A Python package for forward-mode automatic differentiation using
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Aran Truslove", email = "at2128@cam.ac.uk" }]
+license = { file = "LICENSE" }
 
 # No runtime dependencies
 dependencies = []
