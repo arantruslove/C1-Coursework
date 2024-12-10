@@ -9,7 +9,7 @@ Functions: ordinary_diff, partial_diff
 
 import inspect
 from typing import Iterable
-from dual_autodiff.dual import Dual
+from dual_autodiff_x.dual import Dual
 
 
 def ordinary_diff(func: callable, x: float) -> float:
