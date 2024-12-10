@@ -11,10 +11,32 @@ The development environment installation process (using Docker) should be follow
 - **Cythonized Performance**: A separate cythonized version (`dual_autodiff_x`) is included, offering significant performance improvements for computationally intensive tasks.
 
 ## Installation
-### Using pip
+### dual_autodiff
 pip install the package from the root of the repository:
 ```bash
 pip install .
+```
+
+### dual_autodiff_x (Cython)
+Navigate to the src directory:
+```bash
+cd src
+```
+
+Install the package:
+```bash
+pip install .
+```
+
+### dual_autodiff_x From Wheels
+Navigate to the wheelhouse directory:
+```bash
+cd wheelhouse
+```
+
+Install the package from the desired wheel:
+```bash
+pip install <wheel filename>
 ```
 
 ### Development Environment With Docker
@@ -29,7 +51,7 @@ docker run -p 8888:8888 c1
 ```
 
 - Access localhost:8888 on a web browser to view the Jupyter server containing the notebooks.
-- Execute unit tests by running 'pytest' in a bash terminal in the root of the container.
+- Execute unit tests by running 'pytest' in the root of the container.
 
 ## Documentation
 - Setup the development environment.
@@ -49,4 +71,3 @@ make html
 
 ## License
 This project is licensed under the [MIT License](LICENSE).
-
