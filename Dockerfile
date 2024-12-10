@@ -21,6 +21,6 @@ RUN apt install make -y && \
     apt install pandoc -y
 
 # Start the Jupyter notebooks on port 8888
-WORKDIR /c1/notebooks
+WORKDIR /c1
 CMD ["jupyter", "notebook", "--port=8888", "--no-browser", "--ip=0.0.0.0", \
-    "--allow-root", "--NotebookApp.token=''"]
+    "--allow-root", "--NotebookApp.token=''", "--notebook-dir=docs/source/notebooks"]

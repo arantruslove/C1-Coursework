@@ -13,6 +13,6 @@ Documentation for the dual_autodiff package
 
    about
    installation
-   dual_autodiff.ipynb
+   notebooks/dual_autodiff.ipynb
    api_reference
 
