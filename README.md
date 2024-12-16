@@ -75,5 +75,6 @@ This project is licensed under the [MIT License](LICENSE).
 ## Autogeneration Tools Declaration
 ChatGPT was used to assist in the development of this project in the following ways:
 1. Generation of Google-style docstrings for the source code and tests.
-2. Generation of all plots in the `task_5.ipynb` and `dual_autodiff.ipynb` notebooks.
-3. Content of the 'About' page in the documentation.
+2. Creating all unit test cases in `test_differentiation.py`.
+3. Generation of all plots in the `task_5.ipynb` and `dual_autodiff.ipynb` notebooks.
+4. Content of the 'About' page in the documentation.
