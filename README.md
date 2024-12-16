@@ -1,14 +1,14 @@
 
 # dual_autodiff
 
-The dual_autodiff package is a Python library that performs forward-mode automatic differentiation using dual numbers. This approach calculates derivatives efficiently and exactly.
+- The dual_autodiff package is a Python library that performs forward-mode automatic differentiation using dual numbers. This approach calculates derivatives efficiently and exactly.
 
-The development environment installation process (using Docker) should be followed to see the answer to task 5 of the assignment and to run the tutorial notebook.
+- To run the tutorial notebook and task 5 of the coursework the development environment installation process (using Docker) should be followed.
 
 ## Features
 - **Dual Number Implementation**: The package provides a `Dual` class that implements the dual number arithmetic, enabling efficient derivative computations for mathematical functions.
 - **Support for Mathematical Operations**: Includes basic arithmetic operations like addition, subtraction, multiplication, and division, as well as standard mathematical functions like `sin`, `cos`, `tan`, `log`, and `exp`.
-- **Cythonized Performance**: A separate cythonized version (`dual_autodiff_x`) is included, offering significant performance improvements for computationally intensive tasks.
+- **Cythonized Performance**: A separate cythonized version (`dual_autodiff_x`) is included, offering significant performance improvements.
 
 ## Installation
 ### dual_autodiff
@@ -18,12 +18,12 @@ pip install .
 ```
 
 ### dual_autodiff_x (Cython)
-Navigate to the src directory:
+First, ensure that a C compiler is available, then navigate to the src directory:
 ```bash
 cd src
 ```
 
-Install the package:
+And install the package:
 ```bash
 pip install .
 ```
@@ -50,7 +50,7 @@ Start the Docker container and expose port 8888 to access the task 5 and example
 docker run -p 8888:8888 c1
 ```
 
-- Access localhost:8888 on a web browser to view the Jupyter server containing the notebooks.
+- Access localhost:8888 on a web browser to access the Jupyter server containing the notebooks.
 - Execute unit tests by running 'pytest' in the root of the container.
 
 ## Documentation
