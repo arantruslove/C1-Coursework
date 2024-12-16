@@ -47,10 +47,10 @@ Precompiled Cython wheels are available for Linux (Python 3.10 and Python 3.11) 
 
    .. code-block:: bash
 
-      pip install dual_autodiff_x-1.0.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+      $ pip install dual_autodiff_x-1.0.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 
    or
 
    .. code-block:: bash
 
-      pip install dual_autodiff_x-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+      $ pip install dual_autodiff_x-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
