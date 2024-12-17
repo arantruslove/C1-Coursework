@@ -47,7 +47,7 @@ docker build -t c1 .
 
 Start the Docker container and expose port 8888 to access the task 5 and example notebooks:
 ```bash
-docker run -p 8888:8888 c1
+docker run -p 8888:8888 -v ${PWD}:/c1 c1
 ```
 
 - Access localhost:8888 on a web browser to access the Jupyter server containing the notebooks.
