@@ -45,7 +45,7 @@ Build the Docker image from the root of the repository:
 docker build -t c1 .
 ```
 
-Start the Docker container and expose port 8888 to access the task 5 and example notebooks:
+Start the Docker container and expose port 8888 to access the task 5 and tutorial notebooks:
 ```bash
 docker run -p 8888:8888 c1
 ```
