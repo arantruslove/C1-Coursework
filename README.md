@@ -36,7 +36,7 @@ cd wheelhouse
 
 Install the package from the desired wheel:
 ```bash
-pip install <wheel filename>
+pip install <wheel_filename>
 ```
 
 ### Development Environment With Docker
@@ -51,11 +51,20 @@ docker run -p 8888:8888 c1
 ```
 
 - Access localhost:8888 on a web browser to access the Jupyter server containing the notebooks.
-- Execute unit tests by running 'pytest' in the root of the container.
+
+To start a bash shell in the container:
+```bash
+docker exec -it <container_id> bash
+```
+
+To execute the unit tests:
+```bash
+pytest /c1
+```
 
 ## Documentation
 - Setup the development environment.
-- Start a bash terminal in the Docker container.
+- Start a bash shell in the Docker container.
 - Navigate to the correct directory:
 ```bash
 cd /c1/docs
