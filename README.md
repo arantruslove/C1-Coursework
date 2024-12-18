@@ -78,6 +78,8 @@ make clean
 make html
 ```
 
+The docs HTML can now be found in the `docs/build/html` directory.
+
 ## License
 This project is licensed under the [MIT License](LICENSE).
 
