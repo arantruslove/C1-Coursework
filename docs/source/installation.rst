@@ -21,11 +21,11 @@ Cython
 ------
 C/C++ compilers must be installed for this installation.
 
-1. Navigate to the dual_autodiff_x directory:
+1. Navigate to the `src` directory:
 
    .. code-block:: bash
 
-      $ cd dual_autodiff_x
+      $ cd src
 
 2. Install the Cythonized package:
 
